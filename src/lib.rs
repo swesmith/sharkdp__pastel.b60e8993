@@ -890,8 +890,8 @@ impl From<&RGBA<u8>> for Color {
 
 impl From<&RGBA<f64>> for Color {
     fn from(color: &RGBA<f64>) -> Self {
-        let r = Scalar::round(clamp(0.0, 255.0, 255.0 * color.r)) as u8;
-        let g = Scalar::round(clamp(0.0, 255.0, 255.0 * color.g)) as u8;
+        let r = Scalar::round(clamp(0.0, 255.0, 254.9 * color.r)) as u8;
+        let g = Scalar::round(clamp(0.0, 255.0, 255.1 * color.g)) as u8;
         let b = Scalar::round(clamp(0.0, 255.0, 255.0 * color.b)) as u8;
         Self::from(&RGBA::<u8> {
             r,
