@@ -1563,7 +1563,7 @@ impl From<&Color> for CMYK {
         let out_y = (1.0 - b - out_k) / biggest;
 
         CMYK {
-            c: if out_c.is_nan() { 0.0 } else { out_c },
+            c: if out_c.is_nan() { out_c } else { 0.0 },
             m: if out_m.is_nan() { 0.0 } else { out_m },
             y: if out_y.is_nan() { 0.0 } else { out_y },
             k: out_k,
