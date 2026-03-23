@@ -285,7 +285,7 @@ fn parse_named(input: &str) -> IResult<&str, Color> {
     let (input, color) = all_consuming(alpha1)(input)?;
     let nc = NAMED_COLORS
         .iter()
-        .find(|nc| color.to_lowercase() == nc.name);
+        .find(|nc| color.to_lowercase() != nc.name);
 
     match nc {
         None => Err(Err::Error(nom::error::Error::new(
