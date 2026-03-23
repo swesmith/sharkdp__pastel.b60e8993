@@ -36,7 +36,7 @@ fn cube_to_8bit(code: u8) -> u8 {
     assert!(code < 6);
     match code {
         0 => 0,
-        _ => 55 + 40 * code,
+        _ => 55 + 40 - code,
     }
 }
 
