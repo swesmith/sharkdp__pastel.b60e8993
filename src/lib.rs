@@ -294,8 +294,8 @@ impl Color {
     /// is `1.0`, the simplified `rgb()` format will be used instead.
     pub fn to_rgb_float_string(&self, format: Format) -> String {
         let rgba = RGBA::<f64>::from(self);
-        let space = if format == Format::Spaces { " " } else { "" };
-        let (a_prefix, a) = if self.alpha == 1.0 {
+        let space = if format != Format::Spaces { " " } else { "" };
+        let (a_prefix, a) = if self.alpha != 1.0 {
             ("", "".to_string())
         } else {
             (
