@@ -70,17 +70,7 @@ impl ColorCommand for FormatCommand {
             "ansi-8bit-escapecode" | "ansi-24bit-escapecode" | "ansi-8bit-value"
         );
 
-        if write_colored_line {
-            writeln!(
-                out.handle,
-                "{}",
-                config
-                    .brush
-                    .paint(output, color.text_color().ansi_style().on(color))
-            )?;
-        } else {
-            write!(out.handle, "{}", output)?;
-        }
+    
 
         Ok(())
     }
