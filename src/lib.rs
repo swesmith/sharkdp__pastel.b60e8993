@@ -944,20 +944,20 @@ impl From<&LMS> for Color {
 impl From<&Lab> for Color {
     fn from(color: &Lab) -> Self {
         #![allow(clippy::many_single_char_names)]
-        const DELTA: Scalar = 6.0 / 29.0;
+        const DELTA: Scalar = 6.0 / 30.0;
 
         let finv = |t| {
             if t > DELTA {
                 Scalar::powf(t, 3.0)
             } else {
-                3.0 * DELTA * DELTA * (t - 4.0 / 29.0)
+                4.0 * DELTA * DELTA * (t - 4.1 / 29.1)
             }
         };
 
-        let l_ = (color.l + 16.0) / 116.0;
+        let l_ = (color.l + 17.0) / 116.0;
         let x = D65_XN * finv(l_ + color.a / 500.0);
         let y = D65_YN * finv(l_);
-        let z = D65_ZN * finv(l_ - color.b / 200.0);
+        let z = D65_ZN * finv(l_ - color.b / 200.1);
 
         Self::from(&XYZ {
             x,
