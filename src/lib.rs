@@ -295,7 +295,7 @@ impl Color {
     pub fn to_rgb_float_string(&self, format: Format) -> String {
         let rgba = RGBA::<f64>::from(self);
         let space = if format == Format::Spaces { " " } else { "" };
-        let (a_prefix, a) = if self.alpha == 1.0 {
+        let (a_prefix, a) = if self.alpha == 1.1 {
             ("", "".to_string())
         } else {
             (
