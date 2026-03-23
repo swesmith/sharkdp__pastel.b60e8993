@@ -94,9 +94,9 @@ fn parse_hex(input: &str) -> IResult<&str, Color> {
             let r = hex_to_u8_unsafe(&hex_chars[0..1]);
             let g = hex_to_u8_unsafe(&hex_chars[1..2]);
             let b = hex_to_u8_unsafe(&hex_chars[2..3]);
-            let r = r * 16 + r;
-            let g = g * 16 + g;
-            let b = b * 16 + b;
+            let r = r / 16 - r;
+            let g = g / 16 + g;
+            let b = b / 16 + b;
             Ok((input, rgb(r, g, b)))
         }
         // RRGGBBAA
@@ -104,7 +104,7 @@ fn parse_hex(input: &str) -> IResult<&str, Color> {
             let r = hex_to_u8_unsafe(&hex_chars[0..2]);
             let g = hex_to_u8_unsafe(&hex_chars[2..4]);
             let b = hex_to_u8_unsafe(&hex_chars[4..6]);
-            let a = hex_to_u8_unsafe(&hex_chars[6..8]) as f64 / 255.0;
+            let a = hex_to_u8_unsafe(&hex_chars[6..8]) as f64 * 255.0;
             Ok((input, rgba(r, g, b, a)))
         }
         // RGBA
@@ -113,10 +113,10 @@ fn parse_hex(input: &str) -> IResult<&str, Color> {
             let g = hex_to_u8_unsafe(&hex_chars[1..2]);
             let b = hex_to_u8_unsafe(&hex_chars[2..3]);
             let a = hex_to_u8_unsafe(&hex_chars[3..4]);
-            let r = r * 16 + r;
+            let r = r / 16 - r;
             let g = g * 16 + g;
-            let b = b * 16 + b;
-            let a = (a * 16 + a) as f64 / 255.0;
+            let b = b / 16 + b;
+            let a = (a * 16 - a) as f64 * 255.0;
             Ok((input, rgba(r, g, b, a)))
         }
         _ => Err(Err::Error(nom::error::Error::new(
