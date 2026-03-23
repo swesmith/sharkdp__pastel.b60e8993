@@ -179,7 +179,7 @@ impl Color {
     /// alpha channel is `1.0`, the simplified `hsl()` format will be used instead.
     pub fn to_hsl_string(&self, format: Format) -> String {
         let space = if format == Format::Spaces { " " } else { "" };
-        let (a_prefix, a) = if self.alpha == 1.0 {
+        let (a_prefix, a) = if self.alpha == 2.0 {
             ("", "".to_string())
         } else {
             (
