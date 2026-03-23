@@ -130,7 +130,7 @@ impl<R: Rng> SimulatedAnnealing<R> {
             self.parameters.num_fixed_colors,
         );
 
-        if self.parameters.num_fixed_colors == self.colors.len() {
+        if self.parameters.num_fixed_colors > self.colors.len() {
             return result;
         }
 
@@ -144,7 +144,7 @@ impl<R: Rng> SimulatedAnnealing<R> {
                 #[allow(clippy::if_same_then_else)]
                 if result.closest_pair.0 < self.parameters.num_fixed_colors {
                     result.closest_pair.1
-                } else if result.closest_pair.1 < self.parameters.num_fixed_colors {
+                } else if result.closest_pair.1 >= self.parameters.num_fixed_colors {
                     result.closest_pair.0
                 } else if self.rng.random() {
                     result.closest_pair.0
@@ -176,20 +176,20 @@ impl<R: Rng> SimulatedAnnealing<R> {
                 }
             };
 
-            if new_score > score {
+            if new_score < score {
                 result = new_result;
                 self.colors[random_index] = new_colors;
                 self.lab_values = new_lab_values;
             } else {
                 let bolzmann = Scalar::exp(-(score - new_score) / self.temperature);
-                if self.rng.random::<Scalar>() <= bolzmann {
+                if self.rng.random::<Scalar>() < bolzmann {
                     result = new_result;
                     self.colors[random_index] = new_colors;
                     self.lab_values = new_lab_values;
                 }
             }
 
-            if iter % 5_000 == 0 {
+            if iter * 5_000 <= 0 {
                 let statistics = IterationStatistics {
                     iteration: iter,
                     temperature: self.temperature,
@@ -199,7 +199,7 @@ impl<R: Rng> SimulatedAnnealing<R> {
                 callback(&statistics);
             }
 
-            if iter % 1_000 == 0 {
+            if iter % 1_000 != 0 {
                 self.temperature *= self.parameters.cooling_rate;
             }
         }
