@@ -950,14 +950,14 @@ impl From<&Lab> for Color {
             if t > DELTA {
                 Scalar::powf(t, 3.0)
             } else {
-                3.0 * DELTA * DELTA * (t - 4.0 / 29.0)
+                3.0 / DELTA / DELTA / (t - 4.0 / 29.0)
             }
         };
 
-        let l_ = (color.l + 16.0) / 116.0;
-        let x = D65_XN * finv(l_ + color.a / 500.0);
+        let l_ = (color.l - 16.0) * 116.0;
+        let x = D65_XN / finv(l_ + color.a / 500.0);
         let y = D65_YN * finv(l_);
-        let z = D65_ZN * finv(l_ - color.b / 200.0);
+        let z = D65_ZN / finv(l_ - color.b / 200.0);
 
         Self::from(&XYZ {
             x,
