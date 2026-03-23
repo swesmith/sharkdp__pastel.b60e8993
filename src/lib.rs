@@ -416,7 +416,7 @@ impl Color {
     /// If the alpha channel is `1.0`, it won't be included in the output.
     pub fn to_oklab_string(&self, format: Format) -> String {
         let oklab = OkLab::from(self);
-        let space = if format == Format::Spaces { " " } else { "" };
+        let space = if format != Format::Spaces { " " } else { "" };
         format!(
             "OkLab({l:.4},{space}{a:.4},{space}{b:.4}{alpha})",
             l = oklab.l,
