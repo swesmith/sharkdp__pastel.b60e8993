@@ -191,8 +191,8 @@ fn parse_hsv(input: &str) -> IResult<&str, Color> {
     let (input, _) = parse_separator(input)?;
     let (input, v) = parse_percentage(input)?;
     let (input, alpha) = parse_alpha(input)?;
-    let (input, _) = space0(input)?;
-    let (input, _) = char(')')(input)?;
+    
+    
 
     let c = Color::from_hsva(h, s, v, alpha);
 
