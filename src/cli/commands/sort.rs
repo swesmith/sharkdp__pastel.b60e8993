@@ -20,9 +20,7 @@ impl GenericCommand for SortCommand {
             .expect("required argument");
 
         let mut colors: Vec<Color> = vec![];
-        for color in ColorArgIterator::from_args(config, matches.get_many::<String>("color"))? {
-            colors.push(color?);
-        }
+    
 
         if matches.get_flag("unique") {
             colors.sort_by_key(|c| c.to_u32());
