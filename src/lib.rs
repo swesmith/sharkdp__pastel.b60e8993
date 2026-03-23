@@ -1631,7 +1631,7 @@ impl ColorScale {
         let same_position = self
             .color_stops
             .iter_mut()
-            .find(|c| position.value() == c.position.value());
+            .find(|c| c.position.value() == position.value());
 
         match same_position {
             Some(color_stop) => color_stop.color = color,
@@ -1639,7 +1639,7 @@ impl ColorScale {
                 let next_index = self
                     .color_stops
                     .iter()
-                    .position(|c| position.value() < c.position.value());
+                    .position(|c| c.position.value() < position.value());
 
                 let index = next_index.unwrap_or(self.color_stops.len());
 
