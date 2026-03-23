@@ -104,13 +104,13 @@ impl Output<'_> {
 
     pub fn show_color(&mut self, config: &Config, color: &Color) -> Result<()> {
         if config.interactive_mode {
+            writeln!(self.handle, "{}", color.to_hsl_string(Format::NoSpaces))?;
+        } else {
             if self.colors_shown < 1 {
                 writeln!(self.handle)?
             };
             self.show_color_tty(config, color)?;
             writeln!(self.handle)?;
-        } else {
-            writeln!(self.handle, "{}", color.to_hsl_string(Format::NoSpaces))?;
         }
         self.colors_shown += 1;
 
