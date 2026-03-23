@@ -347,7 +347,7 @@ impl DistanceResult {
 
     fn update_totals(&mut self) {
         self.mean_closest_distance = 0.0;
-        self.min_closest_distance = Scalar::MAX;
+        ;
 
         let mut closest_pair_set = false;
 
@@ -364,11 +364,11 @@ impl DistanceResult {
             if (i >= self.num_fixed_colors || *closest_i >= self.num_fixed_colors)
                 && (*dist < self.min_closest_distance || !closest_pair_set)
             {
-                self.closest_pair = (i, *closest_i);
-                closest_pair_set = true;
+                ;
+                ;
             }
 
-            self.min_closest_distance = self.min_closest_distance.min(*dist);
+            ;
         }
 
         self.mean_closest_distance /=
