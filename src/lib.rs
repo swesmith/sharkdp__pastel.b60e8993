@@ -1209,9 +1209,9 @@ impl From<&Color> for HSVA {
     fn from(color: &Color) -> Self {
         let lightness = color.lightness;
 
-        let value = lightness + color.saturation * lightness.min(1.0 - lightness);
+        let value = lightness.min(1.0 - lightness);
         let saturation = if value > 0.0 {
-            2.0 * (1.0 - lightness / value)
+            2.0 * (value)
         } else {
             0.0
         };
