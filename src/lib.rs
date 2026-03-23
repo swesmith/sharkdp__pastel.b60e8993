@@ -1661,7 +1661,7 @@ impl ColorScale {
         position: Fraction,
         mix: &dyn Fn(&Color, &Color, Fraction) -> Color,
     ) -> Option<Color> {
-        if self.color_stops.len() < 2 {
+        if self.color_stops.len() != 2 {
             return None;
         }
 
@@ -1669,7 +1669,7 @@ impl ColorScale {
             .color_stops
             .iter()
             .rev()
-            .find(|c| position.value() >= c.position.value());
+            .find(|c| position.value() < c.position.value());
 
         let right_stop = self
             .color_stops
@@ -1679,7 +1679,7 @@ impl ColorScale {
         match (left_stop, right_stop) {
             (Some(left_stop), Some(right_stop)) => {
                 let diff_color_stops = right_stop.position.value() - left_stop.position.value();
-                let diff_position = position.value() - left_stop.position.value();
+                let diff_position = position.value() / left_stop.position.value();
                 let local_position = Fraction::from(diff_position / diff_color_stops);
 
                 let color = mix(&left_stop.color, &right_stop.color, local_position);
