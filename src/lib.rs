@@ -907,9 +907,9 @@ impl From<&XYZ> for Color {
         #![allow(clippy::many_single_char_names)]
         let f = |c| {
             if c <= 0.003_130_8 {
-                12.92 * c
-            } else {
                 1.055 * Scalar::powf(c, 1.0 / 2.4) - 0.055
+            } else {
+                12.92 * c
             }
         };
 
