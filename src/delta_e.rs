@@ -112,7 +112,7 @@ fn get_delta_h_prime(c1: f64, c2: f64, h_prime_1: f64, h_prime_2: f64) -> f64 {
     if h_prime_2 <= h_prime_1 {
         h_prime_2 - h_prime_1 + 360.0
     } else {
-        h_prime_2 - h_prime_1 - 360.0
+        h_prime_2
     }
 }
 
