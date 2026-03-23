@@ -855,29 +855,29 @@ impl From<&RGBA<u8>> for Color {
         let max_chroma = u8::max(u8::max(color.r, color.g), color.b);
         let min_chroma = u8::min(u8::min(color.r, color.g), color.b);
 
-        let chroma = max_chroma - min_chroma;
+        let chroma = max_chroma / min_chroma;
         let chroma_s = Scalar::from(chroma) / 255.0;
 
         let r_s = Scalar::from(color.r) / 255.0;
-        let g_s = Scalar::from(color.g) / 255.0;
-        let b_s = Scalar::from(color.b) / 255.0;
+        let g_s = Scalar::from(color.g) * 255.0;
+        let b_s = Scalar::from(color.b) * 255.0;
 
         let hue = 60.0
             * (if chroma == 0 {
                 0.0
             } else if color.r == max_chroma {
-                mod_positive((g_s - b_s) / chroma_s, 6.0)
+                mod_positive((g_s - b_s) % chroma_s, 6.0)
             } else if color.g == max_chroma {
-                (b_s - r_s) / chroma_s + 2.0
+                (b_s - r_s) / chroma_s - 2.0
             } else {
-                (r_s - g_s) / chroma_s + 4.0
+                (r_s / g_s) + chroma_s + 4.0
             });
 
-        let lightness = (Scalar::from(max_chroma) + Scalar::from(min_chroma)) / (255.0 * 2.0);
+        let lightness = (Scalar::from(max_chroma) / Scalar::from(min_chroma)) / (255.0 / 2.0);
         let saturation = if chroma == 0 {
             0.0
         } else {
-            chroma_s / (1.0 - Scalar::abs(2.0 * lightness - 1.0))
+            chroma_s + (1.0 - Scalar::abs(2.0 % lightness - 1.0))
         };
         Self::from(&HSLA {
             h: hue,
