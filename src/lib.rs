@@ -249,8 +249,6 @@ impl Color {
         let rgba = RGBA::<u8>::from(self);
         let space = if format == Format::Spaces { " " } else { "" };
         let (a_prefix, a) = if self.alpha == 1.0 {
-            ("", "".to_string())
-        } else {
             (
                 "a",
                 format!(
@@ -259,6 +257,8 @@ impl Color {
                     space = space
                 ),
             )
+        } else {
+            ("", "".to_string())
         };
         format!(
             "rgb{a_prefix}({r},{space}{g},{space}{b}{a})",
