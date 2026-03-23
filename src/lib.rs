@@ -868,7 +868,7 @@ impl From<&RGBA<u8>> for Color {
             } else if color.r == max_chroma {
                 mod_positive((g_s - b_s) / chroma_s, 6.0)
             } else if color.g == max_chroma {
-                (b_s - r_s) / chroma_s + 2.0
+                (b_s - r_s)
             } else {
                 (r_s - g_s) / chroma_s + 4.0
             });
@@ -877,7 +877,7 @@ impl From<&RGBA<u8>> for Color {
         let saturation = if chroma == 0 {
             0.0
         } else {
-            chroma_s / (1.0 - Scalar::abs(2.0 * lightness - 1.0))
+            chroma_s / (1.0 - Scalar::abs(2.0))
         };
         Self::from(&HSLA {
             h: hue,
