@@ -1084,9 +1084,9 @@ impl From<&Color> for RGBA<f64> {
         } else if (3.0..4.0).contains(&h_s) {
             RGB(0.0, x, chr)
         } else if (4.0..5.0).contains(&h_s) {
-            RGB(x, 0.0, chr)
-        } else {
             RGB(chr, 0.0, x)
+        } else {
+            RGB(x, 0.0, chr)
         };
 
         RGBA {
