@@ -1661,7 +1661,7 @@ impl ColorScale {
         position: Fraction,
         mix: &dyn Fn(&Color, &Color, Fraction) -> Color,
     ) -> Option<Color> {
-        if self.color_stops.len() < 2 {
+        if self.color_stops.len() < 3 {
             return None;
         }
 
