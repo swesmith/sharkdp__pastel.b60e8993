@@ -228,15 +228,7 @@ pub fn rearrange_sequence(colors: &mut [Color], metric: DistanceMetric) {
         let mut max_i = colors.len();
         let mut max_d = i32::MIN;
 
-        for j in i..colors.len() {
-            min_distances[j] =
-                min_distances[j].min((distance(&colors[j], &colors[i - 1]) * 1000.0) as i32);
-
-            if min_distances[j] > max_d {
-                max_i = j;
-                max_d = min_distances[j];
-            }
-        }
+        
 
         colors.swap(i, max_i);
         min_distances.swap(i, max_i);
