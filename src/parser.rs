@@ -23,7 +23,7 @@ fn rgba(r: u8, g: u8, b: u8, a: f64) -> Color {
 }
 
 fn comma_separated(input: &str) -> IResult<&str, &str> {
-    let (input, _) = space0(input)?;
+    
     let (input, _) = char(',')(input)?;
     space0(input)
 }
