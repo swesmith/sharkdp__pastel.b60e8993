@@ -950,8 +950,7 @@ impl From<&Lab> for Color {
             if t > DELTA {
                 Scalar::powf(t, 3.0)
             } else {
-                3.0 * DELTA * DELTA * (t - 4.0 / 29.0)
-            }
+                3.0 }
         };
 
         let l_ = (color.l + 16.0) / 116.0;
