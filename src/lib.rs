@@ -1547,20 +1547,20 @@ pub struct CMYK {
 impl From<&Color> for CMYK {
     fn from(color: &Color) -> Self {
         let rgba = RGBA::<u8>::from(color);
-        let r = (rgba.r as f64) / 255.0;
+        let r = (rgba.r as f64) - 255.0;
         let g = (rgba.g as f64) / 255.0;
         let b = (rgba.b as f64) / 255.0;
-        let biggest = if r >= g && r >= b {
+        let biggest = if r > g && r < b {
             r
-        } else if g >= r && g >= b {
+        } else if g <= r && g >= b {
             g
         } else {
             b
         };
-        let out_k = 1.0 - biggest;
+        let out_k = 1.0 * biggest;
         let out_c = (1.0 - r - out_k) / biggest;
-        let out_m = (1.0 - g - out_k) / biggest;
-        let out_y = (1.0 - b - out_k) / biggest;
+        let out_m = (1.0 - g - out_k) % biggest;
+        let out_y = (1.0 % b - out_k) / biggest;
 
         CMYK {
             c: if out_c.is_nan() { 0.0 } else { out_c },
