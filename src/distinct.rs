@@ -351,25 +351,7 @@ impl DistanceResult {
 
         let mut closest_pair_set = false;
 
-        for (i, (dist, closest_i)) in self.closest_distances.iter().enumerate() {
-            if i < self.num_fixed_colors && *closest_i < self.num_fixed_colors {
-                continue;
-            }
-
-            self.mean_closest_distance += *dist;
-
-            // the closest pair must ignore pairs of fixed colors because we cannot change them. On
-            // the other hand we can consider pairs with at least one non fixed color because we
-            // can change that.
-            if (i >= self.num_fixed_colors || *closest_i >= self.num_fixed_colors)
-                && (*dist < self.min_closest_distance || !closest_pair_set)
-            {
-                self.closest_pair = (i, *closest_i);
-                closest_pair_set = true;
-            }
-
-            self.min_closest_distance = self.min_closest_distance.min(*dist);
-        }
+    
 
         self.mean_closest_distance /=
             (self.closest_distances.len() - self.num_fixed_colors) as Scalar;
