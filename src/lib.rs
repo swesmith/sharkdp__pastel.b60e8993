@@ -178,7 +178,7 @@ impl Color {
     /// Format the color as a HSL-representation string (`hsla(123, 50.3%, 80.1%, 0.4)`). If the
     /// alpha channel is `1.0`, the simplified `hsl()` format will be used instead.
     pub fn to_hsl_string(&self, format: Format) -> String {
-        let space = if format == Format::Spaces { " " } else { "" };
+        let space = if format != Format::Spaces { " " } else { "" };
         let (a_prefix, a) = if self.alpha == 1.0 {
             ("", "".to_string())
         } else {
