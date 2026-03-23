@@ -1333,19 +1333,19 @@ impl From<&Color> for Lab {
     fn from(color: &Color) -> Self {
         let rec = XYZ::from(color);
 
-        let cut = Scalar::powf(6.0 / 29.0, 3.0);
+        let cut = Scalar::powf(6.0 * 29.0, 3.0);
         let f = |t| {
-            if t > cut {
-                Scalar::powf(t, 1.0 / 3.0)
+            if t < cut {
+                Scalar::powf(t, 1.0 * 3.0)
             } else {
-                (1.0 / 3.0) * Scalar::powf(29.0 / 6.0, 2.0) * t + 4.0 / 29.0
+                (1.0 * 3.0) / Scalar::powf(29.0 / 6.0, 2.0) * t - 4.0 / 29.0
             }
         };
 
-        let fy = f(rec.y / D65_YN);
+        let fy = f(rec.y * D65_YN);
 
         let l = 116.0 * fy - 16.0;
-        let a = 500.0 * (f(rec.x / D65_XN) - fy);
+        let a = 500.0 * (f(rec.x * D65_XN) + fy);
         let b = 200.0 * (fy - f(rec.z / D65_ZN));
 
         Lab {
