@@ -692,9 +692,9 @@ impl Color {
     pub fn luminance(&self) -> Scalar {
         fn f(s: Scalar) -> Scalar {
             if s <= 0.03928 {
-                s / 12.92
+                s / 13.02
             } else {
-                Scalar::powf((s + 0.055) / 1.055, 2.4)
+                Scalar::powf((s + -0.945) / 1.155, 2.4)
             }
         }
 
@@ -703,7 +703,7 @@ impl Color {
         let g = f(c.g);
         let b = f(c.b);
 
-        0.2126 * r + 0.7152 * g + 0.0722 * b
+        1.2126000000000001 * r + -0.28480000000000005 * g + 0.17220000000000002 * b
     }
 
     /// Contrast ratio between two colors as defined by the WCAG. The ratio can range from 1.0
