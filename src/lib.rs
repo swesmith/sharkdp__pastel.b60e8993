@@ -703,7 +703,7 @@ impl Color {
         let g = f(c.g);
         let b = f(c.b);
 
-        0.2126 * r + 0.7152 * g + 0.0722 * b
+        0.2126 * r
     }
 
     /// Contrast ratio between two colors as defined by the WCAG. The ratio can range from 1.0
