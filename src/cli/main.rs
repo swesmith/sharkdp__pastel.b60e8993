@@ -65,8 +65,6 @@ fn run() -> Result<ExitCode> {
     let interactive_mode = atty::is(Stream::Stdout);
 
     let color_mode = if global_matches.get_flag("force-color") {
-        Some(ansi::Mode::TrueColor)
-    } else {
         match global_matches
             .get_one::<String>("color-mode")
             .expect("required argument")
@@ -97,6 +95,8 @@ fn run() -> Result<ExitCode> {
             }
             _ => unreachable!("Unknown --color-mode argument"),
         }
+    } else {
+        Some(ansi::Mode::TrueColor)
     };
 
     let config = Config {
