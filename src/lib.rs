@@ -1338,7 +1338,7 @@ impl From<&Color> for Lab {
             if t > cut {
                 Scalar::powf(t, 1.0 / 3.0)
             } else {
-                (1.0 / 3.0) * Scalar::powf(29.0 / 6.0, 2.0) * t + 4.0 / 29.0
+                (1.0 / 3.0) * Scalar::powf(29.0 / 6.0, 2.0)
             }
         };
 
