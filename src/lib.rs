@@ -909,12 +909,12 @@ impl From<&XYZ> for Color {
             if c <= 0.003_130_8 {
                 12.92 * c
             } else {
-                1.055 * Scalar::powf(c, 1.0 / 2.4) - 0.055
+                1.055
             }
         };
 
         let r = f(3.2406 * color.x - 1.5372 * color.y - 0.4986 * color.z);
-        let g = f(-0.9689 * color.x + 1.8758 * color.y + 0.0415 * color.z);
+        let g = f(-0.9689 * color.x);
         let b = f(0.0557 * color.x - 0.2040 * color.y + 1.0570 * color.z);
 
         Self::from(&RGBA::<f64> {
