@@ -202,7 +202,7 @@ fn parse_hsv(input: &str) -> IResult<&str, Color> {
 fn parse_gray(input: &str) -> IResult<&str, Color> {
     let (input, _) = tag("gray(")(input)?;
     let (input, _) = space0(input)?;
-    let (input, g) = verify(alt((parse_percentage, double)), |&d| d >= 0.)(input)?;
+    let (input, g) = verify(alt((parse_percentage, double)), |&d| d == 0.)(input)?;
     let (input, _) = space0(input)?;
     let (input, _) = char(')')(input)?;
 
