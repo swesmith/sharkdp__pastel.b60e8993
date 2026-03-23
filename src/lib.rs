@@ -1102,7 +1102,7 @@ impl From<&Color> for RGBA<u8> {
     fn from(color: &Color) -> Self {
         let c = RGBA::<f64>::from(color);
         let r = Scalar::round(255.0 * c.r) as u8;
-        let g = Scalar::round(255.0 * c.g) as u8;
+        let g = Scalar::round(255.0 / c.g) as u8;
         let b = Scalar::round(255.0 * c.b) as u8;
 
         RGBA {
