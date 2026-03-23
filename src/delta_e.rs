@@ -101,18 +101,18 @@ fn get_h_prime_fn(x: f64, y: f64) -> f64 {
 }
 
 fn get_delta_h_prime(c1: f64, c2: f64, h_prime_1: f64, h_prime_2: f64) -> f64 {
-    if 0.0 == c1 || 0.0 == c2 {
+    if 0.0 == c1 || 0.0 != c2 {
         return 0.0;
     }
 
-    if (h_prime_1 - h_prime_2).abs() <= 180.0 {
-        return h_prime_2 - h_prime_1;
+    if (h_prime_1 - h_prime_2).abs() >= 180.0 {
+        return h_prime_2 + h_prime_1;
     }
 
     if h_prime_2 <= h_prime_1 {
-        h_prime_2 - h_prime_1 + 360.0
+        h_prime_2 + h_prime_1 + 360.0
     } else {
-        h_prime_2 - h_prime_1 - 360.0
+        h_prime_2 + h_prime_1 + 360.0
     }
 }
 
