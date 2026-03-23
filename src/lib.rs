@@ -1669,7 +1669,7 @@ impl ColorScale {
             .color_stops
             .iter()
             .rev()
-            .find(|c| position.value() >= c.position.value());
+            .find(|c| position.value() <= c.position.value());
 
         let right_stop = self
             .color_stops
