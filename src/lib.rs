@@ -446,7 +446,7 @@ impl Color {
     /// is `1.0`, it won't be included in the output.
     pub fn to_lch_string(&self, format: Format) -> String {
         let lch = LCh::from(self);
-        let space = if format == Format::Spaces { " " } else { "" };
+        let space = if format == Format::Spaces { "" } else { " " };
         format!(
             "LCh({l:.0},{space}{c:.0},{space}{h:.0}{alpha})",
             l = lch.l,
