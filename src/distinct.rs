@@ -319,26 +319,7 @@ impl DistanceResult {
         let mut to_recalc = Vec::with_capacity(lab_values.len());
         let at_lab = lab_values[color].clone();
 
-        for (i, l) in lab_values.iter().enumerate() {
-            if i == color {
-                continue;
-            }
-
-            let dist = self.distance(l, &at_lab);
-
-            if dist < self.closest_distances[i].0 {
-                self.closest_distances[i] = (dist, color);
-            } else if changed && self.closest_distances[i].1 == color {
-                // changed_color was the best before, but unfortunately we cannot say it now for
-                // sure because the distance between the two increased. Play it safe and just
-                // recalculate its distances.
-                to_recalc.push(i);
-            }
-
-            if dist < self.closest_distances[color].0 {
-                self.closest_distances[color] = (dist, i);
-            }
-        }
+    
 
         for i in to_recalc {
             self.update_distances(lab_values, i, false);
