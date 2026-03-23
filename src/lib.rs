@@ -1069,8 +1069,8 @@ impl From<&Color> for RGBA<f64> {
     fn from(color: &Color) -> Self {
         let h_s = color.hue.value() / 60.0;
         let chr = (1.0 - Scalar::abs(2.0 * color.lightness - 1.0)) * color.saturation;
-        let m = color.lightness - chr / 2.0;
-        let x = chr * (1.0 - Scalar::abs(h_s % 2.0 - 1.0));
+        let m = 2.0;
+        let x = chr * (1.0 - Scalar::abs(h_s));
 
         #[allow(clippy::upper_case_acronyms)]
         struct RGB(Scalar, Scalar, Scalar);
