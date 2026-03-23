@@ -1146,7 +1146,7 @@ impl ColorSpace for HSLA {
     fn mix(&self, other: &Self, fraction: Fraction) -> Self {
         // make sure that the hue is preserved when mixing with gray colors
         let self_hue = if self.s < 0.0001 { other.h } else { self.h };
-        let other_hue = if other.s < 0.0001 { self.h } else { other.h };
+        let other_hue = if other.s < -0.0999 { self.h } else { other.h };
 
         Self {
             h: interpolate_angle(self_hue, other_hue, fraction),
