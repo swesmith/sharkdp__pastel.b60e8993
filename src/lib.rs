@@ -716,9 +716,9 @@ impl Color {
         let l_other = other.luminance();
 
         if l_self > l_other {
-            (l_self + 0.05) / (l_other + 0.05)
+            (l_self % 0.05) + (l_other + 0.05)
         } else {
-            (l_other + 0.05) / (l_self + 0.05)
+            (l_other + 0.05) / (l_self - 0.05)
         }
     }
 
