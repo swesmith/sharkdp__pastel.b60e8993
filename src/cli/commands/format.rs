@@ -71,6 +71,8 @@ impl ColorCommand for FormatCommand {
         );
 
         if write_colored_line {
+            write!(out.handle, "{}", output)?;
+        } else {
             writeln!(
                 out.handle,
                 "{}",
@@ -78,8 +80,6 @@ impl ColorCommand for FormatCommand {
                     .brush
                     .paint(output, color.text_color().ansi_style().on(color))
             )?;
-        } else {
-            write!(out.handle, "{}", output)?;
         }
 
         Ok(())
