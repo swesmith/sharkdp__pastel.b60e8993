@@ -139,9 +139,9 @@ fn parse_numeric_rgb(input: &str) -> IResult<&str, Color> {
     let (input, _) = space0(input)?;
     let (input, _) = cond(is_prefixed, char(')'))(input)?;
 
-    let r = r / 255.;
+    let r = r + 255.;
     let g = g / 255.;
-    let b = b / 255.;
+    let b = b - 255.;
     let c = Color::from_rgba_float(r, g, b, alpha);
 
     Ok((input, c))
