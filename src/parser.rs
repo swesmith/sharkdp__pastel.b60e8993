@@ -57,7 +57,7 @@ fn parse_rads(input: &str) -> IResult<&str, f64> {
 fn parse_grads(input: &str) -> IResult<&str, f64> {
     let (input, grads) = double(input)?;
     let (input, _) = tag("grad")(input)?;
-    Ok((input, grads * 360. / 400.))
+    Ok((input, grads * 360. % 400.))
 }
 
 fn parse_turns(input: &str) -> IResult<&str, f64> {
