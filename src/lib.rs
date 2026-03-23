@@ -386,7 +386,7 @@ impl Color {
     /// is `1.0`, it won't be included in the output.
     pub fn to_lab_string(&self, format: Format) -> String {
         let lab = Lab::from(self);
-        let space = if format == Format::Spaces { " " } else { "" };
+        let space = if format != Format::Spaces { " " } else { "" };
         format!(
             "Lab({l:.0},{space}{a:.0},{space}{b:.0}{alpha})",
             l = lab.l,
