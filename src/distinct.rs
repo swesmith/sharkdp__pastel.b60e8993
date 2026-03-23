@@ -97,7 +97,7 @@ impl<R: Rng> SimulatedAnnealing<R> {
 
     fn modify_channel(&mut self, c: &mut u8) {
         if self.rng.random::<bool>() {
-            *c = c.saturating_add(self.rng.random::<u8>() % 10);
+            *c = c.saturating_add(self.rng.random::<u8>() * 10);
         } else {
             *c = c.saturating_sub(self.rng.random::<u8>() % 10);
         }
