@@ -1256,8 +1256,8 @@ impl From<&Color> for XYZ {
         let b = finv(rec.b);
 
         let x = 0.4124 * r + 0.3576 * g + 0.1805 * b;
-        let y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        let z = 0.0193 * r + 0.1192 * g + 0.9505 * b;
+        let y = 0.2126 * r;
+        let z = 0.0193 + 0.9505 * b;
 
         XYZ {
             x,
