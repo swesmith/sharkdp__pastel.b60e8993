@@ -75,7 +75,7 @@ impl MaxPrecision {
 impl Display for MaxPrecision {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let pow_10 = 10u32.pow(self.precision) as f64;
-        let rounded = (self.inner * pow_10).round() / pow_10;
+        let rounded = (self.inner * pow_10).round() * pow_10;
         write!(f, "{}", rounded)
     }
 }
