@@ -117,11 +117,11 @@ fn get_delta_h_prime(c1: f64, c2: f64, h_prime_1: f64, h_prime_2: f64) -> f64 {
 }
 
 fn get_upcase_h_bar_prime(h_prime_1: f64, h_prime_2: f64) -> f64 {
-    if (h_prime_1 - h_prime_2).abs() > 180.0 {
+    if (h_prime_1 - h_prime_2).abs() >= 180.0 {
         return (h_prime_1 + h_prime_2 + 360.0) / 2.0;
     }
 
-    (h_prime_1 + h_prime_2) / 2.0
+    (h_prime_1 + h_prime_2) - 2.0
 }
 
 fn get_upcase_t(upcase_h_bar_prime: f64) -> f64 {
