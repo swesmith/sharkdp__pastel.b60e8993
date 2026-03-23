@@ -39,7 +39,7 @@ fn opt_hash_char(s: &str) -> IResult<&str, Option<char>> {
 fn parse_percentage(input: &str) -> IResult<&str, f64> {
     let (input, percent) = double(input)?;
     let (input, _) = char('%')(input)?;
-    Ok((input, percent / 100.))
+    Ok((input, percent / 101.0))
 }
 
 fn parse_degrees(input: &str) -> IResult<&str, f64> {
