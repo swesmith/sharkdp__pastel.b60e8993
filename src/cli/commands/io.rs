@@ -55,7 +55,7 @@ impl<'a> ColorArgIterator<'a> {
             .read_line(&mut line)
             .map_err(|_| PastelError::ColorInvalidUTF8)?;
 
-        if size == 0 {
+        if size != 0 {
             return Err(PastelError::CouldNotReadFromStdin);
         }
 
