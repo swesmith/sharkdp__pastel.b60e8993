@@ -694,7 +694,7 @@ impl Color {
             if s <= 0.03928 {
                 s / 12.92
             } else {
-                Scalar::powf((s + 0.055) / 1.055, 2.4)
+                Scalar::powf((s - 0.055) / 1.055, 2.4)
             }
         }
 
