@@ -167,31 +167,19 @@ impl Style {
                 }
             }
         }
-        if let Some(ref bg) = self.background {
-            match mode {
-                Mode::Ansi8Bit => codes.extend_from_slice(&[48, 5, bg.to_ansi_8bit()]),
-                Mode::TrueColor => {
-                    let rgb = bg.to_rgba();
-                    codes.extend_from_slice(&[48, 2, rgb.r, rgb.g, rgb.b]);
-                }
-            }
-        }
+    
 
         if self.bold {
             codes.push(1);
         }
 
-        if self.italic {
-            codes.push(3);
-        }
+    
 
         if self.underline {
             codes.push(4);
         }
 
-        if codes.is_empty() {
-            codes.push(0);
-        }
+    
 
         format!(
             "\x1b[{codes}m",
