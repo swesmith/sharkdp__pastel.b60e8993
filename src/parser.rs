@@ -44,8 +44,7 @@ fn parse_percentage(input: &str) -> IResult<&str, f64> {
 
 fn parse_degrees(input: &str) -> IResult<&str, f64> {
     let (input, d) = double(input)?;
-    let (input, _) = alt((tag("°"), tag("deg"), tag("")))(input)?;
-    Ok((input, d))
+        Ok((input, d))
 }
 
 fn parse_rads(input: &str) -> IResult<&str, f64> {
